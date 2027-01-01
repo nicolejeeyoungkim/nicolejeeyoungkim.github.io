@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Go from '../components/Go.astro';
+import { links, meetupPosts, showErrorStat, steps, tools } from '../site.js';
+---
+<Base title="Nicole Kim, data work" page="work" ask="Hiring, or looking for a speaker?" description="Case studies from Nicole Kim, a senior analytics developer working with dbt, Snowflake, Airflow and Python.">
+<section class="band butter stack">
+  <h1>I build the data pipelines that decide who gets paid, and how much</h1>
+  <p class="lead">I'm a senior analytics developer in fintech. I own the pipeline behind client promotions from start to finish: who qualifies, what they earn and whether the payment is right.</p>
+  <div class="row"><Go href={links.linkedin} label="See my LinkedIn" /></div>
+</section>
+<section class="band">
+  <div class="stack"><h2>One deposit, five questions</h2>
+  <p>A client joins one promotion, then moves money hoping to get a different one too. No single system can say what they're owed, so a chain of dbt models works it out every day.</p></div>
+  <ol>{steps.map(s => <li><h3>{s.q}</h3><p>{s.a}</p></li>)}</ol>
+  <p class="after">Snapshots keep a record of every decision, so a past payout can always be explained using the rules that applied that day.</p>
+</section>
+<section class="band sky">
+ <div class="two">
+  <img src="img/dbt-talk-nicole.jpg" width="1400" height="1286" alt="Nicole speaking into a microphone beside a slide titled This Isn't a Best-Practices Talk">
+ <div class="stack"><h2>I gave a talk about the messy parts, too</h2>
+  <p>"How dbt powers the promotions engine", Toronto dbt Meetup, August 2026.</p>
+  <p class="lead">dbt's naming conventions were made for reporting. Nothing in them tells you that a table pays people, and re-running a model has to mean nobody gets paid twice. You have to build that guarantee yourself.</p>
+  <div class="row"><a class="btn" href="dbt-talk.html">See the slides</a></div></div>
+ </div>
+ <div class="two shots">
+  <img src="img/dbt-talk-audience.jpg" width="1000" height="657" loading="lazy" alt="Nicole presenting to a full room at the August 2026 Toronto dbt Meetup">
+  <img src="img/dbt-talk-group.jpg" width="1000" height="657" loading="lazy" alt="Nicole and four others in front of the Toronto dbt Meetup screen">
+ </div>
+ <div class="more"><p>I help organize the meetup, too. On LinkedIn:</p>
+  <ul>{meetupPosts.map(p => <li><a href={p.url}>{p.label}</a></li>)}</ul></div>
+</section>
+<section class="band two cases">
+  {showErrorStat && <article class="stack"><strong>97%+</strong><h2>fewer payout errors in a reward campaign</h2><p>Rewards were sometimes claimed out of order. I redesigned the sequence and removed the race conditions in Airflow that caused it.</p></article>}
+  <article class="stack"><strong>Org-wide</strong><h2>standards for shared data models</h2><p>I co-led a cross-team redesign of our data marts. We defined model tiers and service levels, so people know which tables they can rely on. The whole company now uses them.</p></article>
+</section>
+<section class="band butter tools"><h2>What I work with</h2><ul>{tools.map(t => <li>{t}</li>)}</ul></section>
+</Base>
+<style>
+h1{max-width:20ch}
+img{display:block;width:100%;height:auto;border-radius:20px}.shots{margin-top:clamp(20px,3vw,40px);gap:clamp(16px,2vw,28px)}.more{margin-top:24px}.more ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px}.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+ol{list-style:none;margin:32px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:5px solid var(--blue)}
+ol li{position:relative;padding:28px 18px 0 0}ol li::before{content:"";position:absolute;top:-14px;left:0;width:23px;height:23px;border-radius:50%;background:var(--deep);border:5px solid var(--blue)}
+ol h3{margin-bottom:8px}ol p{font-size:16px}
+.cases{align-items:start}strong{display:block;font:600 clamp(44px,7vw,84px)/1 Poppins,sans-serif;color:var(--blue);letter-spacing:-.03em}.cases h2{font-size:24px}
+.tools ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 28px;font:500 clamp(20px,2.4vw,28px) Poppins,sans-serif}
+@media(max-width:900px){ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:5px solid var(--blue);margin-left:12px;gap:24px}ol li{padding:0 0 0 28px}ol li::before{top:0;left:-14px}}
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Go from '../components/Go.astro';
+import Art from '../components/Art.astro';
+import { draft, links, videos, series } from '../site.js';
+const shown = videos.filter(v => v.url || draft);
+---
+<Base title="Nicole Kim, videos" page="content" ask="Want to work together?" description="Videos by Nicole Kim about careers, money and buying a first home in Toronto.">
+<section class="band sky stack">
+  <h1>Real numbers about work, money and starting out in Toronto</h1>
+  <p class="lead">I'm a few years ahead of where you might be, not an expert. I share what I did, what it cost and what was just luck.</p>
+  <div class="row"><Go href={links.tiktok} label="Follow on TikTok" /><Go href={links.instagram} label="Instagram" /></div>
+</section>
+{shown.length > 0 && <section class="band">
+  <h2>Start with these</h2>
+  <div class="vids">{shown.map(v => {
+    const Tag = v.url ? 'a' : 'div';
+    return <Tag class="vid" href={v.url || undefined}><Art name={v.art} /><h3>{v.title}</h3><p>{v.note}</p>{!v.url && <p class="add">Video link to add</p>}</Tag>;
+  })}</div>
+</section>}
+<section class="band butter"><h2>What I post about</h2>
+  <div class="series">{series.map(s => <div><h3>{s.name}</h3><p>{s.about}</p></div>)}</div>
+</section>
+<section class="band two">
+  <h2>For brands: I make videos for people starting their careers in Toronto and Ontario</h2>
+  <div class="stack"><p>Many of them are saving for a first home. I make 60 to 75 second talking videos, and vlogs with a money or career thread.</p>
+  <p>I label every paid or gifted post, and I don't tell people to buy specific investments.</p></div>
+</section>
+</Base>
+<style>
+h1{max-width:18ch}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;margin-top:24px}
+.vid{text-decoration:none}.vid :global(svg){display:block;width:100%;aspect-ratio:4/5;border-radius:20px;margin-bottom:14px}a.vid:hover h3{text-decoration:underline}
+.vid h3{font-size:18px}.vid p{font-size:16px;margin-top:4px}.add{display:inline-block;border:2px dashed;border-radius:99px;padding:2px 12px;font-size:14px!important}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px}.series h3{margin-bottom:6px}
+@media(max-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.series{grid-template-columns:minmax(0,1fr)}}
+</style>

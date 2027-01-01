@@ -1,0 +1,31 @@
+---
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {name === 'home' && <g>
+    <rect width="240" height="300" fill="#bcd3f2"/><circle cx="186" cy="66" r="26" fill="#fff6d6"/>
+    <path d="M0 190Q70 150 150 178T240 168V300H0Z" fill="#9dbbe6"/>
+    <path d="M52 158 120 96l68 62v92H52Z" fill="#fffaf0"/><path d="M120 96l68 62v92h-40V122Z" fill="#efe3cc"/>
+    <path d="M38 166 120 88l82 78-10 10-72-68-72 68Z" fill="#2f4f96"/>
+    <rect x="104" y="192" width="34" height="58" rx="17" fill="#f3cf5e"/><circle cx="130" cy="224" r="2.6" fill="#2a2433"/>
+    <rect x="68" y="178" width="24" height="26" rx="3" fill="#7fa3dc"/><rect x="152" y="178" width="24" height="26" rx="3" fill="#6b90cc"/>
+    <path d="M0 250h240v50H0Z" fill="#f8e29a"/><path d="M104 250h34l22 50H84Z" fill="#fff6d6"/>
+  </g>}
+  {name === 'jar' && <g>
+    <rect width="240" height="300" fill="#f8e29a"/><path d="M0 232h240v68H0Z" fill="#f0cf6a"/><ellipse cx="128" cy="252" rx="78" ry="10" fill="#d9b54c"/>
+    <rect x="62" y="104" width="116" height="146" rx="24" fill="#fffaf0"/><path d="M62 176h116v50a24 24 0 0 1-24 24H86a24 24 0 0 1-24-24Z" fill="#5f86cf"/><path d="M146 176h32v50a24 24 0 0 1-24 24h-8Z" fill="#476db6"/>
+    <rect x="72" y="84" width="96" height="24" rx="7" fill="#2f4f96"/><circle cx="120" cy="52" r="19" fill="#fffaf0"/><circle cx="120" cy="52" r="12" fill="none" stroke="#d9b54c" stroke-width="3"/>
+    <path d="M98 214 120 194l22 20v20H98Z" fill="#fffaf0"/>
+  </g>}
+  {name === 'badge' && <g>
+    <rect width="240" height="300" fill="#5f86cf"/><path d="M84 0h20l22 92h-14ZM156 0h-20l-22 92h14Z" fill="#fff6d6"/>
+    <rect x="60" y="96" width="132" height="166" rx="14" fill="#476db6"/><rect x="52" y="90" width="132" height="166" rx="14" fill="#fffaf0"/><rect x="100" y="100" width="36" height="8" rx="4" fill="#cbbd9f"/>
+    <circle cx="118" cy="148" r="22" fill="#f3cf5e"/><path d="M80 204a38 34 0 0 1 76 0Z" fill="#f3cf5e"/><rect x="74" y="216" width="88" height="9" rx="4" fill="#2f4f96"/><rect x="88" y="232" width="60" height="7" rx="3" fill="#bcd3f2"/>
+  </g>}
+  {name === 'budget' && <g>
+    <rect width="240" height="300" fill="#fff0c2"/><path d="M58 40h132v222l-11-9-11 9-11-9-11 9-11-9-11 9-11-9-11 9-11-9-11 9-11-9-11 9Z" fill="#ead596"/>
+    <path d="M50 32h132v222l-11-9-11 9-11-9-11 9-11-9-11 9-11-9-11 9-11-9-11 9-11-9-11 9Z" fill="#fffdf7"/>
+    <g fill="#2f4f96"><rect x="66" y="54" width="60" height="9" rx="4"/></g>
+    <g fill="#5f86cf"><rect x="66" y="88" width="100" height="16" rx="4"/><rect x="66" y="118" width="62" height="16" rx="4"/><rect x="66" y="148" width="40" height="16" rx="4"/></g><rect x="66" y="178" width="78" height="16" rx="4" fill="#f3cf5e"/>
+  </g>}
+</svg>

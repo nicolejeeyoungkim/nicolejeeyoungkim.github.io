@@ -1,0 +1,55 @@
+---
+import { draft, links } from '../site.js';
+import Go from '../components/Go.astro';
+const { title, description, page, ask } = Astro.props;
+const nav = [['index.html', 'Home', 'home'], ['work.html', 'Data work', 'work'], ['content.html', 'Videos', 'content']];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<meta name="claude:search" content="Draft personal website for a senior analytics developer who also makes career and money videos. Three pages: home, data work case studies, and videos, with links to get in touch. Cream, butter yellow and blue, with illustrated panels. A portfolio or link-in-bio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content={description}>
+{draft && <meta name="robots" content="noindex">}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
+<style is:global>
+:root{--cream:#fffaf0;--butter:#f8e29a;--deep:#f3cf5e;--sky:#bcd3f2;--blue:#2f4f96;--ink:#2a2433}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--cream);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(33px,4.5vw,52px);line-height:1.06}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px,(100vw - 1240px)/2)}
+.butter{background:var(--butter)}.sky{background:var(--sky)}.blue{background:var(--blue);color:#fff}
+.stack>*+*{margin-top:18px}.lead{font-size:19px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px,(100vw - 1240px)/2)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:first-child{font:600 19px Poppins,sans-serif;margin-right:auto}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn.light{background:#fff;color:var(--ink)}a.btn:hover{text-decoration:underline}
+.todo{background:none;color:inherit;border:2px dashed currentColor;font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{font-size:15px}
+</style>
+</head>
+<body>
+<header class="butter"><nav aria-label="Main">{nav.map(([h, l, k]) => <a href={h} aria-current={page === k ? 'page' : undefined}>{k === 'home' ? 'Nicole Kim' : l}</a>)}</nav></header>
+<main><slot /></main>
+<section class="band blue stack" id="contact">
+  <h2>{ask}</h2>
+  <div class="row">
+    {(page !== 'content' || !(links.tiktok || links.instagram || links.email)) && <Go href={links.linkedin} label="Connect on LinkedIn" kind="light" />}
+    {page !== 'work' && <Go href={links.tiktok} label="Follow on TikTok" kind="light" />}
+    {page === 'content' && <Go href={links.instagram} label="Instagram" kind="light" />}
+    <Go href={links.email && `mailto:${links.email}`} label={links.email ? `Email ${links.email}` : 'Email'} kind="light" />
+  </div>
+  <footer><p>Views here and in my videos are my own, not my employer's. I share what I've done with my money, not financial advice.</p></footer>
+</section>
+</body>
+</html>

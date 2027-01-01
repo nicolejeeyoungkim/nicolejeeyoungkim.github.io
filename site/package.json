@@ -1,0 +1,13 @@
+{
+  "name": "nicole-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && cp -r dist/. ../",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  }
+}
