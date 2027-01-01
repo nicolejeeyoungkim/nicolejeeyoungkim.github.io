@@ -14,16 +14,16 @@ export const links = {
 export const showErrorStat = false;
 
 export const videos = [
-  { title: 'How to buy your first home in Ontario, part 1', note: 'The honest version', series: 'Real numbers in Toronto', url: '', art: 'home' },
-  { title: 'FHSA', note: 'The first home savings account', series: 'Real numbers in Toronto', url: '', art: 'jar' },
-  { title: 'Internship income', note: 'What I earned as a student', series: 'Real numbers in Toronto', url: '', art: 'badge' },
-  { title: 'New-grad budget', note: 'Where a first salary goes', series: 'Real numbers in Toronto', url: '', art: 'budget' },
+  { title: 'How to buy your first home in Ontario, part 1', note: 'The honest version', series: 'Real numbers in Toronto', url: '' },
+  { title: 'FHSA', note: 'The first home savings account', series: 'Real numbers in Toronto', url: '' },
+  { title: 'Internship income', note: 'What I earned as a student', series: 'Real numbers in Toronto', url: '' },
+  { title: 'New-grad budget', note: 'Where a first salary goes', series: 'Real numbers in Toronto', url: '' },
 ];
 
 export const series = [
-  { name: 'Real numbers in Toronto', about: 'Pay, spending and buying a first home, using my own numbers.' },
-  { name: 'First job advice', about: "What I'd tell someone who is just starting out." },
-  { name: 'Mentee questions', about: 'One real question, always anonymous, and my honest answer.' },
+  { name: 'Real numbers in Toronto', glyph: '$', about: 'Pay, spending and buying a first home, using my own numbers.' },
+  { name: 'First job advice', glyph: '1st', about: "What I'd tell someone who is just starting out." },
+  { name: 'Mentee questions', glyph: '?', about: 'One real question, always anonymous, and my honest answer.' },
 ];
 
 // The five questions come from the August 2026 Toronto dbt Meetup talk.

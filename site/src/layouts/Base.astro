@@ -1,55 +1,72 @@
 ---
 import { draft, links } from '../site.js';
 import Go from '../components/Go.astro';
+import Arrow from '../components/Arrow.astro';
 const { title, description, page, ask } = Astro.props;
-const nav = [['index.html', 'Home', 'home'], ['work.html', 'Data work', 'work'], ['content.html', 'Videos', 'content']];
+const nav = [['work.html', 'Data work', 'work'], ['content.html', 'Videos', 'content']];
+const soc = page === 'content' && (links.tiktok || links.instagram || links.email);
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
-<meta name="claude:search" content="Draft personal website for a senior analytics developer who also makes career and money videos. Three pages: home, data work case studies, and videos, with links to get in touch. Cream, butter yellow and blue, with illustrated panels. A portfolio or link-in-bio site.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content={description}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+<meta property="og:image" content="https://nicolejeeyoungkim.github.io/img/dbt-talk-nicole.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232c45e6'/%3E%3Cpath d='M11 23V9l10 14V9' fill='none' stroke='%23ffc9d3' stroke-width='3.6'/%3E%3C/svg%3E">
 {draft && <meta name="robots" content="noindex">}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
 <style is:global>
-:root{--cream:#fffaf0;--butter:#f8e29a;--deep:#f3cf5e;--sky:#bcd3f2;--blue:#2f4f96;--ink:#2a2433}
+:root{--paper:#fff;--ink:#17151a;--soft:#625d68;--line:#dedbe0;--blue:#2c45e6;--pink:#ffc9d3;--butter:#ffe07a;--side:max(4vw,18px,(100vw - 1360px)/2)}
+@view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--cream);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(33px,4.5vw,52px);line-height:1.06}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px;line-height:1.25}
-p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px,(100vw - 1240px)/2)}
-.butter{background:var(--butter)}.sky{background:var(--sky)}.blue{background:var(--blue);color:#fff}
-.stack>*+*{margin-top:18px}.lead{font-size:19px}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px,(100vw - 1240px)/2)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
-nav a:first-child{font:600 19px Poppins,sans-serif;margin-right:auto}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.6vw,96px);line-height:.98;letter-spacing:-.045em}
+h2{font-size:clamp(30px,4vw,56px);line-height:1.03;letter-spacing:-.038em}
+h3{font-size:clamp(21px,1.9vw,26px);line-height:1.18;letter-spacing:-.022em}
+p{margin:0;max-width:60ch;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}ul,ol{list-style:none;margin:0;padding:0}
+img{display:block;width:100%;height:auto}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}::selection{background:var(--pink);color:var(--ink)}
+.band{padding:clamp(56px,8vw,128px) var(--side)}.top{padding-top:clamp(36px,5vw,76px)}
+.stack>*+*{margin-top:22px}.lead{font-size:clamp(18px,1.55vw,22px);line-height:1.45;letter-spacing:-.01em}.soft{color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,88px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
+.rows>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(28px,5vw,88px);padding:26px 0;border-top:1px solid var(--line)}.rows>li:last-child{border-bottom:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
-.btn.light{background:#fff;color:var(--ink)}a.btn:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 24px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;letter-spacing:-.01em;transition:background .2s}
+.btn:hover{background:var(--blue)}
 .todo{background:none;color:inherit;border:2px dashed currentColor;font-weight:500}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:center}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
-footer{font-size:15px}
+.arrow{flex:none;transition:transform .25s}a:hover>.arrow{transform:translate(3px,-3px)}
+header nav{display:flex;align-items:center;gap:4px clamp(16px,2.4vw,34px);padding:14px var(--side)}
+header a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;font-weight:500;letter-spacing:-.01em}
+header a:first-child{font-weight:700;font-size:20px;letter-spacing:-.035em;margin-right:auto}
+header a[aria-current]:not(:first-child),header a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.end{background:var(--pink);padding:clamp(56px,8vw,120px) var(--side) 32px}.end h2{font-size:clamp(40px,7.4vw,112px);letter-spacing:-.05em;line-height:.95;margin-bottom:36px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 48px;margin-top:clamp(56px,9vw,128px);font-size:15px}
+@media(max-width:760px){.split,.head,.rows>li{grid-template-columns:minmax(0,1fr)}.head .btn{justify-self:start}header .li{display:none}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="butter"><nav aria-label="Main">{nav.map(([h, l, k]) => <a href={h} aria-current={page === k ? 'page' : undefined}>{k === 'home' ? 'Nicole Kim' : l}</a>)}</nav></header>
+<header><nav aria-label="Main">
+  <a href="index.html" aria-current={page === 'home' ? 'page' : undefined}>Nicole Kim</a>
+  {nav.map(([h, l, k]) => <a href={h} aria-current={page === k ? 'page' : undefined}>{l}</a>)}
+  <a class="li" href={links.linkedin}>LinkedIn<Arrow /></a>
+</nav></header>
 <main><slot /></main>
-<section class="band blue stack" id="contact">
+<section class="end" id="contact">
   <h2>{ask}</h2>
   <div class="row">
-    {(page !== 'content' || !(links.tiktok || links.instagram || links.email)) && <Go href={links.linkedin} label="Connect on LinkedIn" kind="light" />}
-    {page !== 'work' && <Go href={links.tiktok} label="Follow on TikTok" kind="light" />}
-    {page === 'content' && <Go href={links.instagram} label="Instagram" kind="light" />}
-    <Go href={links.email && `mailto:${links.email}`} label={links.email ? `Email ${links.email}` : 'Email'} kind="light" />
+    {!soc && <Go href={links.linkedin} label="Connect on LinkedIn" />}
+    {page !== 'work' && <Go href={links.tiktok} label="Follow on TikTok" />}
+    {page === 'content' && <Go href={links.instagram} label="Instagram" />}
+    <Go href={links.email && `mailto:${links.email}`} label={links.email ? `Email ${links.email}` : 'Email'} />
   </div>
-  <footer><p>Views here and in my videos are my own, not my employer's. I share what I've done with my money, not financial advice.</p></footer>
+  <footer><p>Views here and in my videos are my own, not my employer's. I share what I've done with my money, not financial advice.</p><p>Nicole Kim, Toronto</p></footer>
 </section>
 </body>
 </html>

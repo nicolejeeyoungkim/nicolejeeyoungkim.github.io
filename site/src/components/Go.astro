@@ -1,7 +1,8 @@
 ---
 // A link button. With no address yet, it shows what's missing (draft only).
 import { draft } from '../site.js';
+import Arrow from './Arrow.astro';
 const { href, label, kind = '' } = Astro.props;
 ---
-{href ? <a class={`btn ${kind}`} href={href}>{label}</a>
+{href ? <a class={`btn ${kind}`} href={href}>{label}<Arrow /></a>
   : draft && <span class="btn todo">{label}: link to add</span>}
