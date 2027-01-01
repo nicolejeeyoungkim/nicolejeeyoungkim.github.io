@@ -28,7 +28,7 @@ import Covers from '../components/Covers.astro';
 <style>
 h1{max-width:17ch}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(14px,1.6vw,24px);margin-top:clamp(32px,4.5vw,68px)}
-.tiles a{text-decoration:none}.pic{aspect-ratio:1/1;overflow:hidden;border-radius:clamp(14px,1.6vw,24px);background:var(--pink);margin-bottom:20px}
+.tiles a{text-decoration:none}.pic{aspect-ratio:1/1;overflow:hidden;border-radius:clamp(14px,1.6vw,24px);background:var(--blush);margin-bottom:20px}
 .pic img{height:100%;object-fit:cover;object-position:22% 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}a:hover img{transform:scale(1.03)}
 .vid{display:grid;place-items:center;padding:5%;--cover:9/20}.vid :global(.cover){transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 a:hover .vid :global(.c0),a:hover .vid :global(.c2){transform:translateY(-5%)}a:hover .vid :global(.c1){transform:translateY(5%)}

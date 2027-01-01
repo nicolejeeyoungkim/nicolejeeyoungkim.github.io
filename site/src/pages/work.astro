@@ -10,7 +10,7 @@ import { links, meetupPosts, showErrorStat, steps, tools } from '../site.js';
   <div class="head intro"><p class="lead">I'm a senior analytics developer in fintech. I own the pipeline behind client promotions from start to finish: who qualifies, what they earn and whether the payment is right.</p>
   <Go href={links.linkedin} label="See my LinkedIn" /></div>
 </section>
-<section class="band blue">
+<section class="band blush">
   <div class="split"><h2>One deposit, five questions</h2>
   <p class="lead">A client joins one promotion, then moves money hoping to get a different one too. No single system can say what they're owed, so a chain of dbt models works it out every day.</p></div>
   <ol class="rows">{steps.map(s => <li><h3>{s.q}</h3><p>{s.a}</p></li>)}</ol>
@@ -29,7 +29,7 @@ import { links, meetupPosts, showErrorStat, steps, tools } from '../site.js';
   <div class="split"><p class="lead">I help organize the meetup, too. On LinkedIn:</p>
   <ul class="posts">{meetupPosts.map(p => <li><a href={p.url}>{p.label}<Arrow /></a></li>)}</ul></div>
 </section>
-<section class="band butter">
+<section class="band stone">
   {showErrorStat && <article class="split"><strong>97%+</strong><div class="stack"><h2>fewer payout errors in a reward campaign</h2><p class="lead">Rewards were sometimes claimed out of order. I redesigned the sequence and removed the race conditions in Airflow that caused it.</p></div></article>}
   <article class="split"><h2>Org-wide standards for shared data models</h2><p class="lead">I co-led a cross-team redesign of our data marts. We defined model tiers and service levels, so people know which tables they can rely on. The whole company now uses them.</p></article>
 </section>
@@ -37,13 +37,13 @@ import { links, meetupPosts, showErrorStat, steps, tools } from '../site.js';
 </Base>
 <style>
 h1{max-width:16ch}.intro{margin-top:clamp(28px,3.5vw,52px)}
-.blue{background:var(--blue);color:#fff}.blue .rows{margin:clamp(36px,5vw,72px) 0 clamp(28px,3vw,44px)}.blue .rows li{border-color:#ffffff59}
-.blue h3{font-size:clamp(23px,2.5vw,36px);letter-spacing:-.032em;line-height:1.1}
-.butter{background:var(--butter)}.butter article+article{margin-top:72px}strong{font-weight:600;font-size:clamp(72px,11vw,168px);line-height:.85;letter-spacing:-.06em}
+.blush{background:var(--blush)}.blush .rows{margin:clamp(36px,5vw,72px) 0 clamp(28px,3vw,44px)}.blush .rows li{border-color:#5e1a2633}
+.blush h3{color:var(--wine);font-size:clamp(23px,2.5vw,36px);letter-spacing:-.032em;line-height:1.1}
+.stone{background:var(--stone)}.stone article+article{margin-top:72px}strong{font-weight:600;font-size:clamp(72px,11vw,168px);line-height:.85;letter-spacing:-.06em}
 .shots{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(12px,1.4vw,20px);margin:clamp(36px,5vw,72px) 0 clamp(28px,3.5vw,52px)}
 .shots img{height:100%;object-fit:cover;border-radius:clamp(12px,1.2vw,18px)}.shots img:first-child{grid-row:span 2}
-.posts li{border-top:1px solid var(--line)}.posts li:last-child{border-bottom:1px solid var(--line)}.posts a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;text-decoration:none}.posts a:hover{color:var(--blue)}
+.posts li{border-top:1px solid var(--line)}.posts li:last-child{border-bottom:1px solid var(--line)}.posts a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;text-decoration:none}.posts a:hover{color:var(--wine)}
 .tools{display:flex;flex-wrap:wrap;gap:2px .7em;font-weight:600;font-size:clamp(26px,3.2vw,46px);line-height:1.2;letter-spacing:-.035em}
 @media(max-width:640px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots img:first-child{grid-row:auto;grid-column:span 2}}
-@media(max-width:760px){.blue span{display:none}}
+@media(max-width:760px){.blush span{display:none}}
 </style>

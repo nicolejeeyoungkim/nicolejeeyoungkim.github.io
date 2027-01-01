@@ -5,10 +5,10 @@ import { series } from '../site.js';
 <div class="covers" aria-hidden="true">{series.map((s, i) => <div class={`cover c${i}`}><b>{s.name}</b><i>{s.glyph}</i></div>)}</div>
 <style>
 .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;container-type:inline-size;width:100%}
-.cover{position:relative;overflow:hidden;aspect-ratio:var(--cover,9/16);border-radius:3.2cqi;padding:2.6cqi;box-shadow:0 2cqi 5cqi #17151a2e}
+.cover{position:relative;overflow:hidden;aspect-ratio:var(--cover,9/16);border-radius:3.2cqi;padding:2.6cqi;box-shadow:0 2cqi 5cqi #5e1a2624}
 b{position:relative;z-index:1;display:block;font-weight:600;font-size:4.1cqi;line-height:1.08;letter-spacing:-.025em}
 i{position:absolute;font-style:normal;font-weight:700;line-height:.72;letter-spacing:-.07em}
-.c0{background:var(--butter);color:var(--ink);margin-top:14%}.c0 i{font-size:44cqi;left:2.2cqi;bottom:3cqi;color:var(--blue)}
-.c1{background:var(--blue);color:#fff;margin-bottom:14%}.c1 i{font-size:25cqi;left:1.4cqi;bottom:3cqi;color:var(--pink)}
-.c2{background:var(--ink);color:#fff;margin-top:14%}.c2 i{font-size:50cqi;left:4cqi;bottom:3cqi;color:var(--butter)}
+.c0{background:var(--paper);color:var(--ink);margin-top:14%}.c0 i{font-size:44cqi;left:2.2cqi;bottom:3cqi;color:var(--wine)}
+.c1{background:var(--wine);color:#fff;margin-bottom:14%}.c1 i{font-size:25cqi;left:1.4cqi;bottom:3cqi;color:var(--rose)}
+.c2{background:var(--rose);color:var(--ink);margin-top:14%}.c2 i{font-size:50cqi;left:4cqi;bottom:3cqi;color:var(--wine)}
 </style>
